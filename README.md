@@ -1,8 +1,8 @@
-# Nestly — Real Estate Matchmaking PWA
+# PropTech — Real Estate Matchmaking PWA
 
 > **Brand Constant:** Easily rename the product by updating `APP_NAME` in [`lib/config.ts`](lib/config.ts).
 
-**Nestly** is a mobile-first, two-sided real estate matchmaking Progressive Web App (PWA) built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Zustand. Buyers enter their criteria once and discover ranked, swipeable property matches with transparent match scores; sellers list properties through a guided wizard and immediately see matched buyers.
+**PropTech** is a mobile-first, two-sided real estate matchmaking Progressive Web App (PWA) built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Zustand. Buyers enter their criteria once and discover ranked, swipeable property matches with transparent match scores; sellers list properties through a guided wizard and immediately see matched buyers.
 
 ---
 

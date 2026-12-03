@@ -1,4 +1,5 @@
 import type { Property } from "@/types";
+import { APP_NAME } from "@/lib/config";
 
 export const SEED_PROPERTIES: Property[] = [
   {
@@ -1168,8 +1169,8 @@ export const SEED_PROPERTIES: Property[] = [
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&auto=format&fit=crop&q=80",
     ],
     description:
-      "Turnkey loft apartment closed in 19 days via Nestly direct buyer matchmaking.",
-    highlights: ["Closed via Nestly Matchmaking", "Above-asking offer received"],
+      `Turnkey loft apartment closed in 19 days via ${APP_NAME} direct buyer matchmaking.`,
+    highlights: [`Closed via ${APP_NAME} Matchmaking`, "Above-asking offer received"],
     coordinates: { lat: 12.9784, lng: 77.6408 },
     verified: true,
     createdAt: "2026-10-15T09:00:00Z",

@@ -74,7 +74,7 @@ export const SEED_THREADS: ChatThread[] = [
         id: "msg-1",
         senderId: "buyer-demo",
         senderRole: "buyer",
-        text: "Hi Vikramaditya! Nestly matched me 96% with The Canopy Residences. Are the two EV bays side-by-side?",
+        text: `Hi Vikramaditya! ${APP_NAME} matched me 96% with The Canopy Residences. Are the two EV bays side-by-side?`,
         createdAt: "2026-12-02T18:10:00Z",
       },
       {

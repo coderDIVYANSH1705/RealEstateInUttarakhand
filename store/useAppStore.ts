@@ -169,7 +169,7 @@ export const useAppStore = create<AppState>()(
             session: {
               id: "buyer-demo",
               name: "Aarav Sharma",
-              email: "aarav.sharma@nestly.demo",
+              email: "aarav.sharma@proptech.demo",
               phone: "+91 98451 11220",
               role: "buyer",
               avatar: SEED_BUYERS[0].avatar,
@@ -182,7 +182,7 @@ export const useAppStore = create<AppState>()(
             session: {
               id: "seller-1",
               name: "Vikramaditya Mehta",
-              email: "vikram.mehta@nestly.demo",
+              email: "vikram.mehta@proptech.demo",
               phone: "+91 98450 21490",
               role: "seller",
               avatar: SEED_SELLERS[0].avatar,
@@ -198,7 +198,7 @@ export const useAppStore = create<AppState>()(
           session: {
             id: role === "seller" ? "seller-1" : "buyer-demo",
             name: name.trim() || (role === "seller" ? "Vikramaditya Mehta" : "Aarav Sharma"),
-            email: email.trim() || "user@nestly.in",
+            email: email.trim() || "user@proptech.in",
             phone: phone.trim() || "+91 98000 00000",
             role,
             avatar: role === "seller" ? SEED_SELLERS[0].avatar : SEED_BUYERS[0].avatar,
@@ -522,7 +522,7 @@ export const useAppStore = create<AppState>()(
         }),
     }),
     {
-      name: "nestly-storage-v1",
+      name: "proptech-storage-v1",
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);

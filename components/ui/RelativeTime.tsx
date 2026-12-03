@@ -23,3 +23,4 @@ export function RelativeTime({ isoDate }: { isoDate: string }) {
 
   return <span>{formatRelativeTime(isoDate, nowMs)}</span>;
 }
+

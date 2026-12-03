@@ -1,4 +1,4 @@
-const CACHE_NAME = "nestly-shell-v1";
+const CACHE_NAME = "proptech-shell-v1";
 const SHELL_URLS = ["/", "/auth", "/saved", "/compare", "/messages", "/profile", "/seller"];
 
 self.addEventListener("install", (event) => {
