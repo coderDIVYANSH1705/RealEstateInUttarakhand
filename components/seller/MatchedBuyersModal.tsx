@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, MessageCircle, Users } from "lucide-react";
 import type { BuyerWithMatch, Property } from "@/types";
+import { APP_NAME } from "@/lib/config";
 import { fetchMatchedBuyersForProperty } from "@/lib/api";
 import { formatINR } from "@/lib/utils";
 import { useAppStore } from "@/store/useAppStore";
@@ -58,7 +59,7 @@ export function MatchedBuyersModal({
       propertyId: property.id,
       sellerId: property.sellerId,
       sellerName: session?.name ?? "Vikramaditya Mehta",
-      text: `Hi ${item.buyer.name.split(" ")[0]}! Nestly matched your requirements (${item.match.score}%) with "${property.title}" in ${property.locality}. Would you like a private walkthrough?`,
+      text: `Hi ${item.buyer.name.split(" ")[0]}! ${APP_NAME} matched your requirements (${item.match.score}%) with "${property.title}" in ${property.locality}. Would you like a private walkthrough?`,
     });
     toast({
       title: `Conversation started with ${item.buyer.name}`,

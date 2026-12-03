@@ -5,8 +5,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ExternalLink, MessageSquare, Send } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import { cn, formatINR, formatRelativeTime } from "@/lib/utils";
+import { cn, formatINR } from "@/lib/utils";
 import { Badge, Button, Card, EmptyState } from "@/components/ui";
+import { RelativeTime } from "@/components/ui/RelativeTime";
 import { PropertyImage } from "@/components/ui/PropertyImage";
 
 export function DirectMessagesView() {
@@ -129,7 +130,7 @@ export function DirectMessagesView() {
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-bold text-ink truncate">{counterpart}</p>
                     <span className="text-[11px] text-ink-muted shrink-0">
-                      {formatRelativeTime(thread.lastMessageAt)}
+                      <RelativeTime isoDate={thread.lastMessageAt} />
                     </span>
                   </div>
                   <p className="text-xs font-medium text-primary truncate">
@@ -218,7 +219,7 @@ export function DirectMessagesView() {
                         {msg.text}
                       </div>
                       <span className="text-[10px] text-ink-muted mt-1 px-1">
-                        {formatRelativeTime(msg.createdAt)}
+                        <RelativeTime isoDate={msg.createdAt} />
                       </span>
                     </div>
                   );

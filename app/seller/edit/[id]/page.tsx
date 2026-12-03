@@ -1,12 +1,12 @@
 "use client";
 
-import React, { use } from "react";
+import React, { Suspense, use } from "react";
 import { useRouter } from "next/navigation";
 import { useAppStore } from "@/store/useAppStore";
 import { ListingWizard } from "@/components/seller/ListingWizard";
-import { EmptyState } from "@/components/ui";
+import { EmptyState, Skeleton } from "@/components/ui";
 
-export default function EditListingPage({
+function EditListingContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -30,3 +30,14 @@ export default function EditListingPage({
   return <ListingWizard editingProperty={property} />;
 }
 
+export default function EditListingPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense fallback={<Skeleton className="h-96 w-full rounded-2xl" />}>
+      <EditListingContent params={params} />
+    </Suspense>
+  );
+}

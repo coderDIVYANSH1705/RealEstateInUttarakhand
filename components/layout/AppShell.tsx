@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -31,7 +31,7 @@ interface NavItem {
   badge?: number;
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+function AppShellContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [notifOpen, setNotifOpen] = useState(false);
@@ -47,7 +47,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const markNotificationRead = useAppStore((s) => s.markNotificationRead);
   const markAllNotificationsRead = useAppStore((s) => s.markAllNotificationsRead);
 
-  // Hide chrome on dedicated auth/onboarding screens when unauthenticated
   const isAuthScreen = pathname === "/auth" || (!session && pathname === "/");
   if (isAuthScreen) {
     return <main className="min-h-dvh">{children}</main>;
@@ -226,7 +225,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                   {n.message}
                                 </p>
                                 <p className="text-[11px] text-ink-muted mt-1">
-                                  {formatRelativeTime(n.createdAt)}
+                                  <RelativeTime isoDate={n.createdAt} />
                                 </p>
                               </div>
                             </button>
@@ -267,7 +266,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           aria-label="Mobile bottom navigation"
           className="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-surface/95 backdrop-blur-md pb-safe"
         >
-          <div className="grid grid-cols-5 sm:grid-cols-5 items-center h-16 px-1">
+          <div className="grid grid-cols-5 items-center h-16 px-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active =
@@ -316,3 +315,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+export function AppShell({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<div className="min-h-dvh bg-canvas">{children}</div>}>
+      <AppShellContent>{children}</AppShellContent>
+    </Suspense>
+  );
+}

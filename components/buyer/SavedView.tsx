@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { Bell, Bookmark, Clock, GitCompareArrows, Trash2 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { scorePropertyForBuyer } from "@/lib/matching";
-import { formatRelativeTime } from "@/lib/utils";
 import { Badge, Button, Card, EmptyState, Tabs, useToast } from "@/components/ui";
+import { RelativeTime } from "@/components/ui/RelativeTime";
 import { PropertyCard } from "./PropertyCard";
 
 export function SavedView() {
@@ -174,7 +174,7 @@ export function SavedView() {
                   </div>
                   <p className="text-xs text-ink-secondary">{search.summary}</p>
                   <p className="text-[11px] text-ink-muted">
-                    Checked {formatRelativeTime(search.lastChecked)}
+                    Checked <RelativeTime isoDate={search.lastChecked} />
                   </p>
                 </div>
 

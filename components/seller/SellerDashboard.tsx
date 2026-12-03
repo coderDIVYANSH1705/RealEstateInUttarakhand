@@ -18,7 +18,7 @@ import {
 import type { ListingStatus, Property } from "@/types";
 import { useAppStore } from "@/store/useAppStore";
 import { rankBuyersForProperty } from "@/lib/matching";
-import { formatArea, formatINR, formatRelativeTime } from "@/lib/utils";
+import { formatArea, formatINR } from "@/lib/utils";
 import {
   Badge,
   Button,
@@ -27,6 +27,7 @@ import {
   Tabs,
   useToast,
 } from "@/components/ui";
+import { RelativeTime } from "@/components/ui/RelativeTime";
 import { PropertyImage } from "@/components/ui/PropertyImage";
 import { ListingQualityCard } from "./ListingQualityCard";
 import { MatchedBuyersModal } from "./MatchedBuyersModal";
@@ -340,7 +341,7 @@ export function SellerDashboard() {
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-bold text-ink">{t.buyerName}</span>
                         <span className="text-[11px] text-ink-muted">
-                          {formatRelativeTime(t.lastMessageAt)}
+                          <RelativeTime isoDate={t.lastMessageAt} />
                         </span>
                       </div>
                       <p className="text-xs text-ink-secondary line-clamp-2 mt-0.5">

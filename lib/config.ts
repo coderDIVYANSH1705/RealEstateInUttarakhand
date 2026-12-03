@@ -1,4 +1,4 @@
-export const APP_NAME = "Nestly";
+export const APP_NAME = "PropTech";
 export const APP_TAGLINE = "Smart real estate matchmaking for buyers & sellers";
 export const APP_DESCRIPTION =
   "Two-sided real estate matchmaking platform connecting verified buyers and sellers with transparent match scores.";
