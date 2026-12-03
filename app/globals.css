@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #eef1f7;
+  --bg-surface-elevated: #ffffff;
+  --bg-overlay: rgba(15, 23, 42, 0.56);
+
+  /* Text */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Brand Palette: Deep Indigo/Navy + Warm Amber */
+  --brand-primary: #1e2952;
+  --brand-primary-hover: #293870;
+  --brand-primary-soft: #eef2ff;
+  --brand-primary-fg: #ffffff;
+
+  --brand-accent: #d97706;
+  --brand-accent-hover: #b45309;
+  --brand-accent-soft: #fef3c7;
+  --brand-accent-fg: #ffffff;
+
+  /* Semantic Status */
+  --status-success: #059669;
+  --status-success-soft: #d1fae5;
+  --status-warning: #d97706;
+  --status-warning-soft: #fef3c7;
+  --status-danger: #dc2626;
+  --status-danger-soft: #fee2e2;
+  --status-info: #2563eb;
+  --status-info-soft: #dbeafe;
+
+  /* Borders & Shadows */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --focus-ring: #3b82f6;
+  --shadow-card: 0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 18px 40px -12px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --bg-canvas: #090e1a;
+  --bg-surface: #111827;
+  --bg-surface-muted: #1e293b;
+  --bg-surface-elevated: #172033;
+  --bg-overlay: rgba(2, 6, 23, 0.72);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  --brand-primary: #6366f1;
+  --brand-primary-hover: #818cf8;
+  --brand-primary-soft: rgba(99, 102, 241, 0.16);
+  --brand-primary-fg: #ffffff;
+
+  --brand-accent: #f59e0b;
+  --brand-accent-hover: #fbbf24;
+  --brand-accent-soft: rgba(245, 158, 11, 0.16);
+  --brand-accent-fg: #0f172a;
+
+  --status-success: #34d399;
+  --status-success-soft: rgba(16, 185, 129, 0.16);
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(245, 158, 11, 0.16);
+  --status-danger: #f87171;
+  --status-danger-soft: rgba(239, 68, 68, 0.16);
+  --status-info: #60a5fa;
+  --status-info-soft: rgba(59, 130, 246, 0.16);
+
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --focus-ring: #818cf8;
+  --shadow-card: 0 2px 12px -2px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 20px 44px -12px rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-overlay: var(--bg-overlay);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-primary-fg: var(--brand-primary-fg);
+
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-accent-fg: var(--brand-accent-fg);
+
+  --color-success: var(--status-success);
+  --color-success-soft: var(--status-success-soft);
+  --color-warning: var(--status-warning);
+  --color-warning-soft: var(--status-warning-soft);
+  --color-danger: var(--status-danger);
+  --color-danger-soft: var(--status-danger-soft);
+  --color-info: var(--status-info);
+  --color-info-soft: var(--status-info-soft);
+
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area helpers for standalone PWA on iOS/Android */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Hide scrollbars cleanly for horizontal category rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
