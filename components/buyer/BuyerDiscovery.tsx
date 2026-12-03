@@ -16,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { PropertyFilters, PropertyWithMatch } from "@/types";
+import { APP_NAME } from "@/lib/config";
 import { useAppStore } from "@/store/useAppStore";
 import { fetchFilteredProperties, fetchMatchedProperties } from "@/lib/api";
 import { formatINR } from "@/lib/utils";
@@ -159,7 +160,7 @@ export function BuyerDiscovery() {
       propertyId: item.property.id,
       sellerId: item.property.sellerId,
       sellerName: seller?.name ?? "Verified Seller",
-      text: `Hi! I matched ${item.match.score}% with "${item.property.title}" on Nestly and would love to know more.`,
+      text: `Hi! I matched ${item.match.score}% with "${item.property.title}" on ${APP_NAME} and would love to know more.`,
     });
     router.push(`/messages?thread=${threadId}`);
   };

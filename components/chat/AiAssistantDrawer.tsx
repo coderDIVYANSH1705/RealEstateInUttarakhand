@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Send, Sparkles, X, ArrowUpRight } from "lucide-react";
 import type { AiChatMessage } from "@/types";
+import { APP_NAME } from "@/lib/config";
 import { useAppStore } from "@/store/useAppStore";
 import { createInitialAiGreeting, mockChatAssistant } from "@/lib/chat/engine";
 import { formatINR } from "@/lib/utils";
@@ -104,7 +105,7 @@ export function AiAssistantDrawer() {
         onClick={() => setOpen(true)}
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.96 }}
-        aria-label="Open Nestly AI Assistant"
+        aria-label={`Open ${APP_NAME} AI Assistant`}
         className="fixed right-4 bottom-24 md:bottom-6 z-40 inline-flex items-center gap-2 rounded-full bg-primary text-primary-fg px-4 min-h-[48px] shadow-elevated border border-primary-fg/15 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -118,7 +119,7 @@ export function AiAssistantDrawer() {
             className="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end"
             role="dialog"
             aria-modal="true"
-            aria-label="Nestly AI Assistant"
+            aria-label={`${APP_NAME} AI Assistant`}
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -147,7 +148,7 @@ export function AiAssistantDrawer() {
                     <Bot className="h-5 w-5 text-accent" aria-hidden="true" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-bold leading-tight">Nestly AI Copilot</h2>
+                    <h2 className="text-sm font-bold leading-tight">{APP_NAME} AI Copilot</h2>
                     <p className="text-[11px] opacity-80">
                       {session.role === "seller"
                         ? "Seller Pricing & Quality Advisor"

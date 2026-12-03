@@ -23,6 +23,7 @@ import {
   TrendingDown,
 } from "lucide-react";
 import type { PropertyWithMatch } from "@/types";
+import { APP_NAME } from "@/lib/config";
 import { useAppStore } from "@/store/useAppStore";
 import { fetchPropertyById } from "@/lib/api";
 import { scorePropertyForBuyer } from "@/lib/matching";
@@ -519,7 +520,7 @@ export function PropertyDetailView({ id }: { id: string }) {
           <Card className="p-4 text-xs text-ink-secondary space-y-1.5">
             <p className="font-bold text-ink flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-success" />
-              Nestly Trust Protection
+              {APP_NAME} Trust Protection
             </p>
             <p>
               Title documents, RERA registration, and seller identity have been reviewed for demo authenticity.

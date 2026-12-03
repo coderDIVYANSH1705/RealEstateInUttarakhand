@@ -43,7 +43,7 @@ export const mockChatAssistant: ChatAssistantProvider = {
       if (q.includes("price") || q.includes("pricing") || q.includes("valuation")) {
         return {
           content:
-            "Based on active buyer demand on Nestly, 3 BHK homes in Indiranagar and Rajpur Road priced within 5% of recent locality medians receive 2.4x more site visit requests. Adding a 'Negotiable' tag and keeping price/sq.ft transparent lifts match conversion by 18%.",
+            `Based on active buyer demand on ${APP_NAME}, 3 BHK homes in Indiranagar and Rajpur Road priced within 5% of recent locality medians receive 2.4x more site visit requests. Adding a 'Negotiable' tag and keeping price/sq.ft transparent lifts match conversion by 18%.`,
           quickReplies: [
             "How do I improve my listing score?",
             "Explain my buyer match analytics",
@@ -64,7 +64,7 @@ export const mockChatAssistant: ChatAssistantProvider = {
       if (q.includes("score") || q.includes("photo") || q.includes("quality") || q.includes("boost")) {
         return {
           content:
-            "To hit a 90+ Listing Quality Score on Nestly:\n1. Upload at least 4 bright, horizontal photos (living room, kitchen, balcony, exterior).\n2. Select 5+ verified amenities (EV Charging and 24x7 Security are top buyer filters).\n3. Add 3 concise locality highlights such as metro distance or school proximity.",
+            `To hit a 90+ Listing Quality Score on ${APP_NAME}:\n1. Upload at least 4 bright, horizontal photos (living room, kitchen, balcony, exterior).\n2. Select 5+ verified amenities (EV Charging and 24x7 Security are top buyer filters).\n3. Add 3 concise locality highlights such as metro distance or school proximity.`,
           quickReplies: [
             "Pricing guidance for my city",
             "Explain my buyer match analytics",

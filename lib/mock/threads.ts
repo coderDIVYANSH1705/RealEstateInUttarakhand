@@ -1,4 +1,5 @@
 import type { ChatThread, NotificationItem, SavedSearch } from "@/types";
+import { APP_NAME } from "@/lib/config";
 
 export const SEED_SAVED_SEARCHES: SavedSearch[] = [
   {
